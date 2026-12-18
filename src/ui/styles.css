@@ -1,0 +1,34 @@
+/* P0 WP3 owns this file: full HUD/safe-area/debug/portrait styles. Placeholder stub. */
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #0b0f14;
+  color: #e8eef5;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+}
+
+#arena-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+#ui-root {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+[data-hud] {
+  pointer-events: auto;
+}
