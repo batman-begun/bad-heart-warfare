@@ -1,0 +1,8 @@
+# Constraints
+C-01 Original authored game and assets; use only documented own, public-domain or licensed media with commercial derivative/distribution rights; no assets ripped from games, unknown samples or copyrighted music.
+C-02 Fictional abstract arcade stats and behavior; no reenactment of actual attacks, real military tactics/training, operational weapon calibration or civilian targets. Standard feedback is non-graphic; no gore. No real nation flag required.
+C-03 Mobile-first landscape, fixed player position, optional motion/auto-fire/haptics; game remains playable with no sensor, no vibration, no audio and limited network. No mandatory sign-in. Respect reduced motion, flash sensitivity, volume, privacy.
+C-04 No keys, personal data, real telemetry identifiers, private account credentials in Git. Sensor readings local only, no logging raw orientation beyond ephemeral local debug; microphone/camera/location never requested. No remote analytics by default. No paid asset acquisition, external outreach or deployment without owner approval.
+C-05 Performance/rights are release gates; no feature claims without evidence. Fallback controls must not become unplayable after permissions denied. No native wrapper required for MVP.
+C-06 Game versioning: stable content IDs; only change version after documented acceptance; cache revision atomic; no mid-run update.
+C-07 Repository defaults private. Agent roles distinct from GitHub access; authenticate with each agent's existing authorized installation or user identity, no sharing tokens. Do not make repo public or alter access without verified identity and owner approval. 

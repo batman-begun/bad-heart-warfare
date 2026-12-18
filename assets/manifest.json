@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "status": "empty; no assets acquired, approved or distributed",
+  "assets": [],
+  "requiredFields": [
+    "id",
+    "kind",
+    "version",
+    "pathOrStableLocator",
+    "mime",
+    "byteSize",
+    "sha256",
+    "source",
+    "creator",
+    "license",
+    "redistributionAllowed",
+    "derivativesAllowed",
+    "commercialUseAllowed",
+    "credit",
+    "status",
+    "dependencies",
+    "acceptanceEvidence"
+  ],
+  "notes": "Do not populate unknown rights as true. Runtime uses approved assets only; P0 uses procedural placeholders and clearly marked temporary original sounds."
+}
