@@ -1,0 +1,68 @@
+name: CI
+
+# Runs content validation, typecheck, lint, unit tests, build and the Playwright E2E suite
+# (Chromium + WebKit desktop and an emulated small landscape phone viewport) on PRs and main.
+#
+# Notes:
+# - Required-check enforcement needs GitHub branch protection / rulesets on `main`; this
+#   workflow alone does not enforce merges (branch settings are not configured/verified here).
+# - No secrets are used or required. Artifacts are limited to the local Playwright HTML report
+#   and test-results from synthetic local runs; no raw sensor logs or private device data.
+# - Playwright browsers are installed in CI only. This workflow never deploys or publishes.
+# - `npm audit` is a non-blocking triage signal only; it never auto-upgrades dependencies.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify (content, typecheck, lint, unit, build, E2E)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node (version from .nvmrc)
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies (clean install from lockfile)
+        run: npm ci
+
+      - name: Dependency audit triage (non-blocking, no auto-upgrade)
+        run: npm audit --omit=dev --audit-level=high
+        continue-on-error: true
+
+      - name: Verify (validate:content, typecheck, lint, unit tests, build)
+        run: npm run verify
+
+      - name: Install Playwright browsers (Chromium and WebKit)
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: E2E tests (Playwright Chromium, WebKit and emulated landscape phone viewport)
+        run: npm run test:e2e
+
+      - name: Upload Playwright report and test results (failure only)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-artifacts-${{ github.run_attempt }}
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7
+          if-no-files-found: ignore

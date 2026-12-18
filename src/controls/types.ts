@@ -20,13 +20,7 @@ export type SensorPermission = 'unknown' | 'prompt' | 'granted' | 'denied' | 'un
  * unsupported  — insecure context or no DeviceOrientationEvent (host falls back to Touch)
  */
 export type SensorState =
-  | 'off'
-  | 'requesting'
-  | 'waiting'
-  | 'active'
-  | 'stale'
-  | 'denied'
-  | 'unsupported';
+  'off' | 'requesting' | 'waiting' | 'active' | 'stale' | 'denied' | 'unsupported';
 
 export interface AimDelta {
   yawDeltaDeg: number;
@@ -69,17 +63,22 @@ export interface SensorTuning {
 }
 
 export type CalibrationFailureReason =
-  | 'not_enabled'
-  | 'insufficient_samples'
-  | 'unstable'
-  | 'already_running'
-  | 'error';
+  'not_enabled' | 'insufficient_samples' | 'unstable' | 'already_running' | 'error';
 
 export interface CalibrationResult {
   ok: boolean;
   reason?: CalibrationFailureReason;
   /** Angular spread of collected samples in degrees (diagnostic, not raw sensor data). */
   spreadDeg?: number;
+}
+
+/** Initial/user-tunable control settings passed from app storage into the controller. */
+export interface ControlTuning {
+  aimMode: AimMode;
+  fireMode: FireMode;
+  touchSensitivity: number;
+  motionSensitivity: number;
+  hybridSensitivity: number;
 }
 
 export interface ControlSnapshot {
