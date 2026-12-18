@@ -1,0 +1,14 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+blob-report/
+package-lock.json
+content/mvp.json
+history/
+intent/
+knowledge/
+docs/
+state/
+assets/
+verification/

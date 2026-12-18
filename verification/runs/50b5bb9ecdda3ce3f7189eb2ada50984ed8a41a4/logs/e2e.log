@@ -1,0 +1,44 @@
+
+> bad-heart-warfare@0.1.0 test:e2e
+> playwright test
+
+[WebServer] 
+[WebServer] > bad-heart-warfare@0.1.0 dev
+[WebServer] > vite
+[WebServer] 
+[WebServer] 
+[WebServer]   VITE v7.3.8  ready in 63 ms
+[WebServer] 
+[WebServer]   ➜  Local:   http://127.0.0.1:5173/
+
+Running 27 tests using 1 worker
+
+  ✓   1 [chromium] › tests/e2e/control-testbed.spec.ts:46:3 › P0 control testbed › boots to Idle menu with content summary and no runtime errors (2.8s)
+  ✓   2 [chromium] › tests/e2e/control-testbed.spec.ts:76:3 › P0 control testbed › start shows debug readouts and Auto canvas drag aims and fires only while held (7.1s)
+  ✓   3 [chromium] › tests/e2e/control-testbed.spec.ts:152:3 › P0 control testbed › Manual fires via FIRE hold and Space, and canvas drag never auto fires (8.8s)
+  ✓   4 [chromium] › tests/e2e/control-testbed.spec.ts:242:3 › P0 control testbed › Escape pause while FIRE is held clears intent and resume requires a new press (5.5s)
+  ✓   5 [chromium] › tests/e2e/control-testbed.spec.ts:295:3 › P0 control testbed › pause button gates aim and restart resets yaw and pitch to zero (6.4s)
+  ✓   6 [chromium] › tests/e2e/control-testbed.spec.ts:360:3 › P0 control testbed › portrait viewport pauses and requires explicit resume after returning to landscape (3.4s)
+  ✓   7 [chromium] › tests/e2e/control-testbed.spec.ts:408:3 › P0 control testbed › unsupported DeviceOrientation falls back immediately to Touch with notice and keeps Auto fire (3.8s)
+  ✓   8 [chromium] › tests/e2e/control-testbed.spec.ts:458:3 › P0 control testbed › WebGL2 failure shows a clickable fatal fallback whose Retry reloads the app (221ms)
+  ✓   9 [chromium] › tests/e2e/control-testbed.spec.ts:495:3 › P0 control testbed › layout has no page scroll and keeps controls in safe viewport across landscape sizes (7.2s)
+  ✓  10 [webkit] › tests/e2e/control-testbed.spec.ts:46:3 › P0 control testbed › boots to Idle menu with content summary and no runtime errors (1.2s)
+  ✓  11 [webkit] › tests/e2e/control-testbed.spec.ts:76:3 › P0 control testbed › start shows debug readouts and Auto canvas drag aims and fires only while held (1.1s)
+  ✓  12 [webkit] › tests/e2e/control-testbed.spec.ts:152:3 › P0 control testbed › Manual fires via FIRE hold and Space, and canvas drag never auto fires (1.2s)
+  ✓  13 [webkit] › tests/e2e/control-testbed.spec.ts:242:3 › P0 control testbed › Escape pause while FIRE is held clears intent and resume requires a new press (913ms)
+  ✓  14 [webkit] › tests/e2e/control-testbed.spec.ts:295:3 › P0 control testbed › pause button gates aim and restart resets yaw and pitch to zero (1.0s)
+  ✓  15 [webkit] › tests/e2e/control-testbed.spec.ts:360:3 › P0 control testbed › portrait viewport pauses and requires explicit resume after returning to landscape (864ms)
+  ✓  16 [webkit] › tests/e2e/control-testbed.spec.ts:408:3 › P0 control testbed › unsupported DeviceOrientation falls back immediately to Touch with notice and keeps Auto fire (774ms)
+  ✓  17 [webkit] › tests/e2e/control-testbed.spec.ts:458:3 › P0 control testbed › WebGL2 failure shows a clickable fatal fallback whose Retry reloads the app (384ms)
+  ✓  18 [webkit] › tests/e2e/control-testbed.spec.ts:495:3 › P0 control testbed › layout has no page scroll and keeps controls in safe viewport across landscape sizes (2.3s)
+  ✓  19 [chromium-landscape-phone] › tests/e2e/control-testbed.spec.ts:46:3 › P0 control testbed › boots to Idle menu with content summary and no runtime errors (1.7s)
+  ✓  20 [chromium-landscape-phone] › tests/e2e/control-testbed.spec.ts:76:3 › P0 control testbed › start shows debug readouts and Auto canvas drag aims and fires only while held (2.9s)
+  ✓  21 [chromium-landscape-phone] › tests/e2e/control-testbed.spec.ts:152:3 › P0 control testbed › Manual fires via FIRE hold and Space, and canvas drag never auto fires (1.9s)
+  ✓  22 [chromium-landscape-phone] › tests/e2e/control-testbed.spec.ts:242:3 › P0 control testbed › Escape pause while FIRE is held clears intent and resume requires a new press (2.2s)
+  ✓  23 [chromium-landscape-phone] › tests/e2e/control-testbed.spec.ts:295:3 › P0 control testbed › pause button gates aim and restart resets yaw and pitch to zero (2.0s)
+  ✓  24 [chromium-landscape-phone] › tests/e2e/control-testbed.spec.ts:360:3 › P0 control testbed › portrait viewport pauses and requires explicit resume after returning to landscape (1.6s)
+  ✓  25 [chromium-landscape-phone] › tests/e2e/control-testbed.spec.ts:408:3 › P0 control testbed › unsupported DeviceOrientation falls back immediately to Touch with notice and keeps Auto fire (1.4s)
+  ✓  26 [chromium-landscape-phone] › tests/e2e/control-testbed.spec.ts:458:3 › P0 control testbed › WebGL2 failure shows a clickable fatal fallback whose Retry reloads the app (191ms)
+  ✓  27 [chromium-landscape-phone] › tests/e2e/control-testbed.spec.ts:495:3 › P0 control testbed › layout has no page scroll and keeps controls in safe viewport across landscape sizes (7.6s)
+
+  27 passed (1.3m)
