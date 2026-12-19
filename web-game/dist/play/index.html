@@ -1,0 +1,23 @@
+<!doctype html><html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#101518"><title>Bad Heart: Warfare</title>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon192.png"><link rel="icon" href="/icon192.png">
+<link rel="stylesheet" href="/game.css"><link rel="preload" as="image" href="/cover.webp">
+</head><body>
+<main id="arena" hidden><canvas id="world"></canvas><canvas id="scope"></canvas>
+<div id="touch">
+<div id="top"><div class="stack"><b id="hp"></b><div id="health"><i></i></div></div><div id="wave"></div><div id="score"></div><button id="pause" data-icon="pause" aria-label="Pause"></button></div>
+<div id="notice"></div>
+<div id="arms"><button id="gun"></button><button id="special"></button></div>
+<div id="right"><button id="cal" data-icon="aim" aria-label="Calibrate"></button><button id="auto"></button><button id="fire" data-icon="fire" aria-label="Fire"></button></div>
+</div></main>
+<section id="home">
+<div id="bar"><div class="brand"><img src="/crest.svg" alt="">BASTION <span>01</span></div><div class="tools"><button id="mute"></button><button id="expand" data-icon="expand" aria-label="Fullscreen"></button><button id="settings" data-icon="gear" aria-label="Settings"></button></div></div>
+<div class="coverMenu"><div id="title"><h1>BAD HEART</h1><div class="sub">WARFARE</div></div>
+<div class="actions">
+<div id="difficulty"><button id="prev" aria-label="Previous" data-icon="left"></button><b id="mode"></b><button id="next" aria-label="Next" data-icon="right"></button></div>
+<button id="start" class="primary" disabled>•••</button><button id="guide"></button></div></div>
+<div id="best"></div><div id="off"></div>
+</section>
+<div id="modal" hidden><section id="panel"></section></div><div id="toast" aria-live="polite"></div>
+<script type="module" src="/game.js?v=5"></script></body></html>
