@@ -7,7 +7,7 @@
   ],
   "tier": "standard",
   "lifecycle": "active",
-  "visibility": "private",
+  "visibility": "public",
   "roles": {
     "intent": "intent/INTENT.md",
     "context": "intent/CONTEXT.md",
