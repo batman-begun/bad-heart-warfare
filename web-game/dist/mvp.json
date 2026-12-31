@@ -1,0 +1,980 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "1.0.0",
+  "status": "Arcade campaign · first contact mixed wave",
+  "arena": {
+    "id": "bastion-01",
+    "radius": 200,
+    "spawnExtents": {
+      "ground": [
+        100,
+        140
+      ],
+      "air": [
+        130,
+        180
+      ],
+      "sea": [
+        105,
+        155
+      ]
+    },
+    "defenseBoundary": 22,
+    "playerHp": 1000,
+    "betweenWaveRepair": 70,
+    "maxActiveEnemies": 24,
+    "maxAir": 10,
+    "maxQueued": 100,
+    "rearmAmmo": true,
+    "seed": 2035
+  },
+  "defaults": {
+    "language": "auto",
+    "controlMode": "touch",
+    "fireMode": "auto",
+    "touchSensitivity": 1,
+    "motionSensitivity": 1,
+    "hybridSensitivity": 0.75,
+    "masterVolume": 0.75,
+    "sfxVolume": 0.8,
+    "ambienceVolume": 0.65,
+    "musicVolume": 0,
+    "vibration": true,
+    "reducedMotion": false,
+    "selectedSupport": "repair",
+    "quality": "auto"
+  },
+  "weapons": [
+    {
+      "id": "rotary",
+      "name": "Rotary Gun",
+      "mode": "rapid",
+      "damage": 12,
+      "shotsPerS": 12,
+      "magazine": 160,
+      "reloadS": 2,
+      "heatPerShot": 1.6,
+      "coolPerS": 24,
+      "range": 120,
+      "projectile": "trace",
+      "validDomains": [
+        "ground",
+        "air",
+        "sea"
+      ],
+      "audioFamily": "rotary",
+      "unlockWave": 1
+    },
+    {
+      "id": "autocannon",
+      "name": "Autocannon",
+      "mode": "burst",
+      "damage": 54,
+      "shotsPerS": 3,
+      "magazine": 36,
+      "reloadS": 2.7,
+      "heatPerShot": 4.2,
+      "coolPerS": 17,
+      "range": 145,
+      "projectile": "trace",
+      "validDomains": [
+        "ground",
+        "air",
+        "sea"
+      ],
+      "audioFamily": "autocannon",
+      "unlockWave": 2
+    },
+    {
+      "id": "guided",
+      "name": "Guided Missile",
+      "mode": "lock",
+      "damage": 215,
+      "shotsPerS": 0.65,
+      "magazine": 5,
+      "reloadS": 4,
+      "heatPerShot": 10,
+      "coolPerS": 22,
+      "range": 175,
+      "lockS": 0.55,
+      "projectile": "visual-seeking",
+      "validDomains": [
+        "ground",
+        "air",
+        "sea"
+      ],
+      "audioFamily": "guided",
+      "unlockWave": 3
+    },
+    {
+      "id": "interceptor",
+      "name": "Interceptor",
+      "mode": "lock",
+      "damage": 115,
+      "shotsPerS": 2,
+      "magazine": 12,
+      "reloadS": 3,
+      "heatPerShot": 3,
+      "coolPerS": 16,
+      "range": 190,
+      "lockS": 0.25,
+      "projectile": "visual-seeking",
+      "validDomains": [
+        "air"
+      ],
+      "audioFamily": "interceptor",
+      "unlockWave": 4
+    },
+    {
+      "id": "laser",
+      "name": "HEL Laser",
+      "mode": "beam",
+      "damage": 20,
+      "shotsPerS": 10,
+      "magazine": 100,
+      "reloadS": 2.5,
+      "heatPerShot": 2.6,
+      "coolPerS": 19,
+      "range": 135,
+      "projectile": "beam",
+      "validDomains": [
+        "ground",
+        "air",
+        "sea"
+      ],
+      "audioFamily": "laser",
+      "unlockWave": 5
+    },
+    {
+      "id": "railgun",
+      "name": "Railgun",
+      "mode": "charge",
+      "damage": 335,
+      "shotsPerS": 0.5,
+      "magazine": 4,
+      "reloadS": 4.5,
+      "heatPerShot": 20,
+      "coolPerS": 25,
+      "range": 180,
+      "chargeS": 0.85,
+      "projectile": "trace",
+      "validDomains": [
+        "ground",
+        "air",
+        "sea"
+      ],
+      "audioFamily": "railgun",
+      "unlockWave": 6
+    }
+  ],
+  "supports": [
+    {
+      "id": "repair",
+      "name": "Repair Swarm",
+      "cooldownS": 40,
+      "effect": "hp",
+      "magnitude": 100,
+      "durationS": 0,
+      "unlockWave": 1
+    },
+    {
+      "id": "emp",
+      "name": "Pulse Field",
+      "cooldownS": 32,
+      "effect": "robot-stun",
+      "magnitude": 0,
+      "durationS": 4,
+      "unlockWave": 3
+    },
+    {
+      "id": "ciws",
+      "name": "Guardian Screen",
+      "cooldownS": 38,
+      "effect": "incoming-arcade-damage-reduction",
+      "magnitude": 0.65,
+      "durationS": 6,
+      "unlockWave": 4
+    },
+    {
+      "id": "artillery",
+      "name": "Support Strike",
+      "cooldownS": 48,
+      "effect": "visible-target-damage",
+      "magnitude": 85,
+      "durationS": 0,
+      "unlockWave": 5
+    }
+  ],
+  "enemies": [
+    {
+      "id": "inf-rifle",
+      "name": "Rifle infantry",
+      "domain": "ground",
+      "behavior": "walker",
+      "hp": 22,
+      "speed": 2.2,
+      "damage": 2,
+      "attackIntervalS": 3.2,
+      "hitRadius": 1,
+      "score": 100,
+      "audioFamily": "infantry",
+      "robotic": false,
+      "visualRef": "original/inf-rifle"
+    },
+    {
+      "id": "inf-heavy",
+      "name": "Heavy infantry",
+      "domain": "ground",
+      "behavior": "walker",
+      "hp": 42,
+      "speed": 1.5,
+      "damage": 4,
+      "attackIntervalS": 3.8,
+      "hitRadius": 1.2,
+      "score": 140,
+      "audioFamily": "infantry",
+      "robotic": false,
+      "visualRef": "original/inf-heavy"
+    },
+    {
+      "id": "inf-airdrop",
+      "name": "Airborne infantry",
+      "domain": "ground",
+      "behavior": "walker",
+      "hp": 26,
+      "speed": 2.7,
+      "damage": 3,
+      "attackIntervalS": 3.1,
+      "hitRadius": 1,
+      "score": 120,
+      "audioFamily": "infantry",
+      "robotic": false,
+      "visualRef": "original/inf-airdrop"
+    },
+    {
+      "id": "armor-light",
+      "name": "Light recon armor",
+      "domain": "ground",
+      "behavior": "vehicle",
+      "hp": 75,
+      "speed": 3.6,
+      "damage": 6,
+      "attackIntervalS": 3.2,
+      "hitRadius": 1.7,
+      "score": 250,
+      "audioFamily": "armored",
+      "robotic": false,
+      "visualRef": "original/armor-light"
+    },
+    {
+      "id": "armor-apc",
+      "name": "APC-like transport",
+      "domain": "ground",
+      "behavior": "vehicle",
+      "hp": 115,
+      "speed": 2.5,
+      "damage": 7,
+      "attackIntervalS": 3.8,
+      "hitRadius": 2,
+      "score": 350,
+      "audioFamily": "armored",
+      "robotic": false,
+      "visualRef": "original/armor-apc"
+    },
+    {
+      "id": "armor-ifv",
+      "name": "IFV-like assault vehicle",
+      "domain": "ground",
+      "behavior": "vehicle",
+      "hp": 150,
+      "speed": 2,
+      "damage": 10,
+      "attackIntervalS": 3.5,
+      "hitRadius": 2.1,
+      "score": 420,
+      "audioFamily": "armored",
+      "robotic": false,
+      "visualRef": "original/armor-ifv"
+    },
+    {
+      "id": "armor-mbt",
+      "name": "Main battle tank",
+      "domain": "ground",
+      "behavior": "heavy",
+      "hp": 300,
+      "speed": 1.35,
+      "damage": 17,
+      "attackIntervalS": 4.5,
+      "hitRadius": 2.9,
+      "score": 650,
+      "audioFamily": "armored",
+      "robotic": false,
+      "visualRef": "original/armor-mbt"
+    },
+    {
+      "id": "armor-guard",
+      "name": "Terminator-inspired escort",
+      "domain": "ground",
+      "behavior": "heavy",
+      "hp": 205,
+      "speed": 1.7,
+      "damage": 13,
+      "attackIntervalS": 3.9,
+      "hitRadius": 2.7,
+      "score": 540,
+      "audioFamily": "armored",
+      "robotic": false,
+      "visualRef": "original/armor-guard"
+    },
+    {
+      "id": "ugv-tracked",
+      "name": "Uran-inspired tracked UGV",
+      "domain": "ground",
+      "behavior": "vehicle",
+      "hp": 105,
+      "speed": 2.9,
+      "damage": 7,
+      "attackIntervalS": 3.4,
+      "hitRadius": 1.3,
+      "score": 360,
+      "audioFamily": "robot",
+      "robotic": true,
+      "visualRef": "original/ugv-tracked"
+    },
+    {
+      "id": "ugv-wheeled",
+      "name": "Wheeled combat robot",
+      "domain": "ground",
+      "behavior": "vehicle",
+      "hp": 78,
+      "speed": 3.7,
+      "damage": 5,
+      "attackIntervalS": 3,
+      "hitRadius": 1.1,
+      "score": 250,
+      "audioFamily": "robot",
+      "robotic": true,
+      "visualRef": "original/ugv-wheeled"
+    },
+    {
+      "id": "ugv-dog",
+      "name": "Robot dog",
+      "domain": "ground",
+      "behavior": "walker",
+      "hp": 25,
+      "speed": 5.2,
+      "damage": 3,
+      "attackIntervalS": 2.7,
+      "hitRadius": 0.65,
+      "score": 150,
+      "audioFamily": "robot",
+      "robotic": true,
+      "visualRef": "original/ugv-dog"
+    },
+    {
+      "id": "ugv-crawler",
+      "name": "Mini crawler",
+      "domain": "ground",
+      "behavior": "walker",
+      "hp": 32,
+      "speed": 4.2,
+      "damage": 3,
+      "attackIntervalS": 2.8,
+      "hitRadius": 0.65,
+      "score": 160,
+      "audioFamily": "robot",
+      "robotic": true,
+      "visualRef": "original/ugv-crawler"
+    },
+    {
+      "id": "drone-fpv",
+      "name": "FPV micro drone",
+      "domain": "air",
+      "behavior": "rush",
+      "hp": 14,
+      "speed": 9,
+      "damage": 8,
+      "attackIntervalS": 0,
+      "hitRadius": 0.5,
+      "score": 180,
+      "audioFamily": "drone",
+      "robotic": true,
+      "visualRef": "original/drone-fpv"
+    },
+    {
+      "id": "drone-quad",
+      "name": "Multirotor scout",
+      "domain": "air",
+      "behavior": "flyby",
+      "hp": 28,
+      "speed": 5,
+      "damage": 3,
+      "attackIntervalS": 3.2,
+      "hitRadius": 0.8,
+      "score": 190,
+      "audioFamily": "drone",
+      "robotic": true,
+      "visualRef": "original/drone-quad"
+    },
+    {
+      "id": "drone-delta",
+      "name": "Geran-inspired delta drone",
+      "domain": "air",
+      "behavior": "rush",
+      "hp": 45,
+      "speed": 6.5,
+      "damage": 14,
+      "attackIntervalS": 0,
+      "hitRadius": 1.3,
+      "score": 300,
+      "audioFamily": "delta",
+      "robotic": true,
+      "visualRef": "original/drone-delta"
+    },
+    {
+      "id": "drone-wing",
+      "name": "Winged UCAV",
+      "domain": "air",
+      "behavior": "flyby",
+      "hp": 95,
+      "speed": 7,
+      "damage": 9,
+      "attackIntervalS": 4.5,
+      "hitRadius": 1.7,
+      "score": 400,
+      "audioFamily": "aircraft",
+      "robotic": true,
+      "visualRef": "original/drone-wing"
+    },
+    {
+      "id": "heli-scout",
+      "name": "Scout helicopter",
+      "domain": "air",
+      "behavior": "flyby",
+      "hp": 110,
+      "speed": 5,
+      "damage": 7,
+      "attackIntervalS": 4,
+      "hitRadius": 1.9,
+      "score": 400,
+      "audioFamily": "helicopter",
+      "robotic": false,
+      "visualRef": "original/heli-scout"
+    },
+    {
+      "id": "heli-attack",
+      "name": "Attack helicopter",
+      "domain": "air",
+      "behavior": "flyby",
+      "hp": 190,
+      "speed": 4.2,
+      "damage": 14,
+      "attackIntervalS": 4.6,
+      "hitRadius": 2.5,
+      "score": 620,
+      "audioFamily": "helicopter",
+      "robotic": false,
+      "visualRef": "original/heli-attack"
+    },
+    {
+      "id": "heli-transport",
+      "name": "Transport helicopter",
+      "domain": "air",
+      "behavior": "carrier",
+      "hp": 165,
+      "speed": 3.5,
+      "damage": 6,
+      "attackIntervalS": 5,
+      "hitRadius": 2.8,
+      "score": 500,
+      "audioFamily": "helicopter",
+      "robotic": false,
+      "visualRef": "original/heli-transport"
+    },
+    {
+      "id": "jet-fighter",
+      "name": "Fighter aircraft",
+      "domain": "air",
+      "behavior": "flyby",
+      "hp": 105,
+      "speed": 12,
+      "damage": 12,
+      "attackIntervalS": 5,
+      "hitRadius": 2.1,
+      "score": 530,
+      "audioFamily": "aircraft",
+      "robotic": false,
+      "visualRef": "original/jet-fighter"
+    },
+    {
+      "id": "jet-strike",
+      "name": "Strike aircraft",
+      "domain": "air",
+      "behavior": "flyby",
+      "hp": 160,
+      "speed": 9,
+      "damage": 15,
+      "attackIntervalS": 5.2,
+      "hitRadius": 2.5,
+      "score": 650,
+      "audioFamily": "aircraft",
+      "robotic": false,
+      "visualRef": "original/jet-strike"
+    },
+    {
+      "id": "naval-usv",
+      "name": "Uncrewed sea drone",
+      "domain": "sea",
+      "behavior": "rush",
+      "hp": 48,
+      "speed": 7,
+      "damage": 12,
+      "attackIntervalS": 0,
+      "hitRadius": 1.2,
+      "score": 260,
+      "audioFamily": "boat",
+      "robotic": true,
+      "visualRef": "original/naval-usv"
+    },
+    {
+      "id": "naval-landing",
+      "name": "Landing craft",
+      "domain": "sea",
+      "behavior": "carrier",
+      "hp": 190,
+      "speed": 2.2,
+      "damage": 8,
+      "attackIntervalS": 5,
+      "hitRadius": 3.3,
+      "score": 540,
+      "audioFamily": "boat",
+      "robotic": false,
+      "visualRef": "original/naval-landing"
+    },
+    {
+      "id": "naval-patrol",
+      "name": "Patrol boat",
+      "domain": "sea",
+      "behavior": "vessel",
+      "hp": 145,
+      "speed": 4.1,
+      "damage": 11,
+      "attackIntervalS": 4,
+      "hitRadius": 2.6,
+      "score": 480,
+      "audioFamily": "boat",
+      "robotic": false,
+      "visualRef": "original/naval-patrol"
+    }
+  ],
+  "waves": [
+    {
+      "wave": 1,
+      "name": "Contact",
+      "groups": [
+        {
+          "enemyId": "armor-mbt",
+          "count": 1,
+          "startS": 0,
+          "intervalS": 1
+        },
+        {
+          "enemyId": "heli-attack",
+          "count": 1,
+          "startS": 0,
+          "intervalS": 1
+        },
+        {
+          "enemyId": "drone-delta",
+          "count": 1,
+          "startS": 0,
+          "intervalS": 1
+        },
+        {
+          "startS": 4,
+          "enemyId": "inf-rifle",
+          "count": 12,
+          "intervalS": 0.85
+        },
+        {
+          "startS": 12,
+          "enemyId": "armor-light",
+          "count": 2,
+          "intervalS": 5
+        },
+        {
+          "startS": 19,
+          "enemyId": "inf-heavy",
+          "count": 4,
+          "intervalS": 1.4
+        }
+      ],
+      "weather": "clear",
+      "maxDurationS": 90,
+      "intermissionS": 12
+    },
+    {
+      "wave": 2,
+      "name": "Steel tide",
+      "groups": [
+        {
+          "startS": 0,
+          "enemyId": "inf-rifle",
+          "count": 10,
+          "intervalS": 0.8
+        },
+        {
+          "startS": 3,
+          "enemyId": "armor-apc",
+          "count": 3,
+          "intervalS": 4
+        },
+        {
+          "startS": 9,
+          "enemyId": "armor-ifv",
+          "count": 2,
+          "intervalS": 7
+        },
+        {
+          "startS": 16,
+          "enemyId": "inf-heavy",
+          "count": 6,
+          "intervalS": 1.4
+        }
+      ],
+      "weather": "clear",
+      "maxDurationS": 90,
+      "intermissionS": 12
+    },
+    {
+      "wave": 3,
+      "name": "Ground machines",
+      "groups": [
+        {
+          "startS": 0,
+          "enemyId": "ugv-dog",
+          "count": 8,
+          "intervalS": 1
+        },
+        {
+          "startS": 4,
+          "enemyId": "ugv-crawler",
+          "count": 6,
+          "intervalS": 1.1
+        },
+        {
+          "startS": 9,
+          "enemyId": "ugv-tracked",
+          "count": 3,
+          "intervalS": 4
+        },
+        {
+          "startS": 11,
+          "enemyId": "ugv-wheeled",
+          "count": 4,
+          "intervalS": 3
+        },
+        {
+          "startS": 19,
+          "enemyId": "armor-mbt",
+          "count": 1,
+          "intervalS": 1
+        }
+      ],
+      "weather": "clear",
+      "maxDurationS": 90,
+      "intermissionS": 12
+    },
+    {
+      "wave": 4,
+      "name": "Eyes in the sky",
+      "groups": [
+        {
+          "startS": 0,
+          "enemyId": "drone-quad",
+          "count": 7,
+          "intervalS": 1.8
+        },
+        {
+          "startS": 4,
+          "enemyId": "drone-fpv",
+          "count": 8,
+          "intervalS": 1.4
+        },
+        {
+          "startS": 13,
+          "enemyId": "drone-delta",
+          "count": 4,
+          "intervalS": 3
+        },
+        {
+          "startS": 19,
+          "enemyId": "armor-ifv",
+          "count": 2,
+          "intervalS": 4
+        }
+      ],
+      "weather": "clear",
+      "maxDurationS": 90,
+      "intermissionS": 12
+    },
+    {
+      "wave": 5,
+      "name": "Crosswind",
+      "groups": [
+        {
+          "startS": 0,
+          "enemyId": "heli-scout",
+          "count": 3,
+          "intervalS": 5
+        },
+        {
+          "startS": 5,
+          "enemyId": "heli-attack",
+          "count": 2,
+          "intervalS": 8
+        },
+        {
+          "startS": 12,
+          "enemyId": "drone-fpv",
+          "count": 12,
+          "intervalS": 1.4
+        },
+        {
+          "startS": 18,
+          "enemyId": "ugv-tracked",
+          "count": 3,
+          "intervalS": 3
+        }
+      ],
+      "weather": "clear",
+      "maxDurationS": 90,
+      "intermissionS": 12
+    },
+    {
+      "wave": 6,
+      "name": "Landing force",
+      "groups": [
+        {
+          "startS": 0,
+          "enemyId": "naval-usv",
+          "count": 8,
+          "intervalS": 2
+        },
+        {
+          "startS": 6,
+          "enemyId": "naval-landing",
+          "count": 2,
+          "intervalS": 10
+        },
+        {
+          "startS": 9,
+          "enemyId": "naval-patrol",
+          "count": 3,
+          "intervalS": 5
+        },
+        {
+          "startS": 18,
+          "enemyId": "inf-airdrop",
+          "count": 7,
+          "intervalS": 1.4
+        },
+        {
+          "startS": 25,
+          "enemyId": "armor-guard",
+          "count": 1,
+          "intervalS": 1
+        }
+      ],
+      "weather": "dusk",
+      "maxDurationS": 90,
+      "intermissionS": 12
+    },
+    {
+      "wave": 7,
+      "name": "Iron horizon",
+      "groups": [
+        {
+          "startS": 0,
+          "enemyId": "armor-mbt",
+          "count": 4,
+          "intervalS": 5
+        },
+        {
+          "startS": 2,
+          "enemyId": "armor-guard",
+          "count": 4,
+          "intervalS": 5
+        },
+        {
+          "startS": 8,
+          "enemyId": "ugv-dog",
+          "count": 8,
+          "intervalS": 1.1
+        },
+        {
+          "startS": 15,
+          "enemyId": "drone-delta",
+          "count": 6,
+          "intervalS": 2.4
+        },
+        {
+          "startS": 22,
+          "enemyId": "heli-transport",
+          "count": 1,
+          "intervalS": 1
+        }
+      ],
+      "weather": "dusk",
+      "maxDurationS": 90,
+      "intermissionS": 12
+    },
+    {
+      "wave": 8,
+      "name": "Fast movers",
+      "groups": [
+        {
+          "startS": 0,
+          "enemyId": "jet-fighter",
+          "count": 3,
+          "intervalS": 6
+        },
+        {
+          "startS": 3,
+          "enemyId": "drone-wing",
+          "count": 4,
+          "intervalS": 5
+        },
+        {
+          "startS": 11,
+          "enemyId": "jet-strike",
+          "count": 3,
+          "intervalS": 7
+        },
+        {
+          "startS": 16,
+          "enemyId": "heli-attack",
+          "count": 3,
+          "intervalS": 6
+        },
+        {
+          "startS": 20,
+          "enemyId": "inf-heavy",
+          "count": 8,
+          "intervalS": 1.5
+        }
+      ],
+      "weather": "dusk",
+      "maxDurationS": 90,
+      "intermissionS": 12
+    },
+    {
+      "wave": 9,
+      "name": "Storm front",
+      "groups": [
+        {
+          "startS": 0,
+          "enemyId": "drone-delta",
+          "count": 9,
+          "intervalS": 1.9
+        },
+        {
+          "startS": 3,
+          "enemyId": "naval-usv",
+          "count": 8,
+          "intervalS": 2.2
+        },
+        {
+          "startS": 8,
+          "enemyId": "armor-mbt",
+          "count": 4,
+          "intervalS": 6
+        },
+        {
+          "startS": 15,
+          "enemyId": "ugv-wheeled",
+          "count": 6,
+          "intervalS": 2
+        },
+        {
+          "startS": 21,
+          "enemyId": "heli-scout",
+          "count": 3,
+          "intervalS": 4
+        },
+        {
+          "startS": 28,
+          "enemyId": "jet-fighter",
+          "count": 2,
+          "intervalS": 7
+        }
+      ],
+      "weather": "storm",
+      "maxDurationS": 90,
+      "intermissionS": 12
+    },
+    {
+      "wave": 10,
+      "name": "Last light",
+      "groups": [
+        {
+          "startS": 0,
+          "enemyId": "inf-airdrop",
+          "count": 10,
+          "intervalS": 1
+        },
+        {
+          "startS": 3,
+          "enemyId": "armor-guard",
+          "count": 4,
+          "intervalS": 5
+        },
+        {
+          "startS": 5,
+          "enemyId": "ugv-tracked",
+          "count": 5,
+          "intervalS": 4
+        },
+        {
+          "startS": 9,
+          "enemyId": "drone-fpv",
+          "count": 12,
+          "intervalS": 1.4
+        },
+        {
+          "startS": 15,
+          "enemyId": "drone-delta",
+          "count": 7,
+          "intervalS": 2
+        },
+        {
+          "startS": 20,
+          "enemyId": "naval-patrol",
+          "count": 3,
+          "intervalS": 5
+        },
+        {
+          "startS": 25,
+          "enemyId": "heli-attack",
+          "count": 3,
+          "intervalS": 6
+        },
+        {
+          "startS": 31,
+          "enemyId": "jet-strike",
+          "count": 2,
+          "intervalS": 7
+        },
+        {
+          "startS": 36,
+          "enemyId": "armor-mbt",
+          "count": 3,
+          "intervalS": 6
+        }
+      ],
+      "weather": "storm",
+      "maxDurationS": 110,
+      "intermissionS": 0
+    }
+  ]
+}
